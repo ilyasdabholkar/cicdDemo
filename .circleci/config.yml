@@ -1,0 +1,28 @@
+version : 2.1
+
+jobs :
+  build :
+    docker :
+      - image : mcr.microsoft.com/dotnet/sdk:10
+    
+    steps :
+      - checkout
+
+      - run :
+          name :  Restore Dependancies
+          command : dotnet restore
+
+      - run :
+          name : Build Project
+          command : dotnet build --configuration Release
+
+      - run :
+          name : Test
+          command : dotnet test
+
+workflows :
+  version : 2
+  build_and_test:
+    jobs :
+      - build
+  
